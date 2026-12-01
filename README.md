@@ -2,7 +2,7 @@
 
 One card, four ways to see a total. Bars, rows, blocks and a ring, and when you switch, every shape travels to its new place instead of fading out.
 
-![Shiftchart switching from bars to rows to blocks to a ring](media/demo.gif)
+![Shiftchart switching from bars to rows to blocks to a ring](https://raw.githubusercontent.com/eb-ekeledo/shiftchart/main/media/demo.gif)
 
 - **Four views, one component.** Bars, rows, blocks (a treemap) and a ring.
 - **Shapes travel.** Each one closes into a small pill, moves on a soft curve, and opens where it belongs.
@@ -58,6 +58,8 @@ Give each item an `icon`. Any SVG that uses `currentColor` works, because the ch
 By default the card keeps track of its own view. To control it, pass `view` and `onViewChange`:
 
 ```tsx
+import { Shiftchart, type View } from "shiftchart";
+
 const [view, setView] = useState<View>("ring");
 <Shiftchart view={view} onViewChange={setView} items={items} />
 ```
@@ -76,7 +78,7 @@ Offer fewer views, or change the order, with `views={["bars", "ring"]}`.
 | `badge` | Small badge beside the total, like "↑ 8.2%". | |
 | `badgeTone` | `"up"`, `"down"` or `"neutral"`. | `"up"` |
 | `shareLabel` | Words after a percentage: "23% **of all**". | `"of total"` |
-| `ringLabel` | Text in the middle of the ring. | `"6 items"` |
+| `ringLabel` | Text in the middle of the ring. | `"6 items"` (counts your items) |
 | `view` / `defaultView` / `onViewChange` | Which view shows. | first of `views` |
 | `views` | Views to offer, in order. | all four |
 | `formatValue` | How numbers in rows and blocks are written. | `14,820` |
@@ -90,7 +92,7 @@ Offer fewer views, or change the order, with `views={["bars", "ring"]}`.
 
 ### Fonts
 
-The card uses your page's font. Item names in `monoLabels` use `--bd-mono`, which falls back to your system's monospaced font. The demo uses Inter and JetBrains Mono.
+The card uses your page's font. Item names in `monoLabels` use `--shiftchart-mono`, which falls back to your system's monospaced font. The demo uses Inter and JetBrains Mono.
 
 ## Accessibility
 

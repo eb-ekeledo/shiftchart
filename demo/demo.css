@@ -21,4 +21,4 @@ pre .c{color:var(--muted)}
 footer{margin-top:40px;font-size:13px;color:var(--muted);display:flex;gap:16px}
 footer a{color:inherit}
 .embed{width:800px;height:600px;transform-origin:0 0;display:flex;align-items:center;justify-content:center;padding:16px}
-.embed>.bd{width:560px}
+.embed>.sc{width:560px}

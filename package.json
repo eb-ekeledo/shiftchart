@@ -40,9 +40,9 @@
     "component"
   ],
   "scripts": {
-    "dev": "vite demo",
+    "dev": "vite demo --config vite.config.ts",
     "build": "tsup",
-    "build:demo": "vite build demo --outDir ../demo-dist --emptyOutDir",
+    "build:demo": "vite build demo --config vite.config.ts --outDir ../demo-dist --emptyOutDir",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run build"
   },

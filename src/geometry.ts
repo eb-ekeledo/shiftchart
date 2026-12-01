@@ -66,7 +66,7 @@ function squarify(vals: number[], x: number, y: number, w: number, h: number): R
  * Every position in the card, worked out from the card size and the values.
  * Coordinates are card-local pixels.
  */
-export function makeLayout(values: number[], W: number, H: number, labelW = 0) {
+export function makeLayout(values: number[], W: number, H: number, labelW = 0, valueW = 56) {
   const n = Math.max(1, values.length);
   const total = values.reduce((a, b) => a + b, 0) || 1;
   const max = Math.max(...values, 1e-6);
@@ -93,7 +93,7 @@ export function makeLayout(values: number[], W: number, H: number, labelW = 0) {
   const ry0 = y0 + 10;
   // Track starts after the longest label and stops before the numbers.
   const tx0 = Math.max(x0 + Math.round(pw * 0.382), x0 + 36 + labelW + 16);
-  const tw = Math.max(24, Math.min(pw * 0.426, x1 - 72 - tx0));
+  const tw = Math.max(24, Math.min(pw * 0.426, x1 - Math.max(56, valueW) - 18 - tx0));
   const rowCy = (i: number) => ry0 + rh * i + rh / 2;
   const row = (i: number): Rect => {
     const w = Math.max(18, (tw * values[i]) / max);

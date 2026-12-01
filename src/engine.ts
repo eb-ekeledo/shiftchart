@@ -33,7 +33,7 @@ type Colors = Record<
 type Morph = { from: Shape[]; fromIcons: IconState[]; to: View; t0: number; dur: number };
 
 const now = () => performance.now() / 1000;
-const q = <T extends Element>(root: Element, k: string) => root.querySelector(`[data-bd="${k}"]`) as T | null;
+const q = <T extends Element>(root: Element, k: string) => root.querySelector(`[data-sc="${k}"]`) as T | null;
 
 /** Splits "9.4K" into "9.4" and "K" so the letter can be drawn lighter. */
 function splitUnit(s: string): [string, string] {
@@ -275,7 +275,9 @@ export class Engine {
       }
       this.labelWidth = w;
     }
-    const L = (this.L = makeLayout(this.shown, this.W, H, this.labelWidth));
+    // Room for the widest number in rows (about 8.6px per character at 14px).
+    const valueW = Math.max(...this.valTo.map((v) => cfg.formatValue(Math.round(v)).length), 1) * 8.6;
+    const L = (this.L = makeLayout(this.shown, this.W, H, this.labelWidth, valueW));
     if (this.morph && this.progress(n - 1, t) >= 1) this.morph = null;
 
     // What is hovered.
@@ -448,7 +450,7 @@ export class Engine {
       if (!e) return;
       const txt = labelOf(c);
       if (e.textContent !== txt) e.textContent = txt;
-      e.className = c >= 0 && cfg.monoLabels ? "bd-mono" : "";
+      e.className = c >= 0 && cfg.monoLabels ? "sc-mono" : "";
       e.style.opacity = String(op);
       e.style.transform = `translateY(${dy}px)`;
       e.style.filter = blur > 0.05 ? `blur(${blur}px)` : "";

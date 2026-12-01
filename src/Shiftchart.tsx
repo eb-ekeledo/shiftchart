@@ -98,7 +98,8 @@ export function Shiftchart(props: ShiftchartProps) {
   } = props;
 
   const [innerView, setInnerView] = useState<View>(defaultView ?? views[0] ?? "bars");
-  const current = view ?? innerView;
+  const wanted = view ?? innerView;
+  const current = views.includes(wanted) ? wanted : views[0] ?? "bars";
   const reduced = useReducedMotion();
 
   const paletteKey = JSON.stringify(palette ?? {});
@@ -119,7 +120,7 @@ export function Shiftchart(props: ShiftchartProps) {
     badge,
     badgeTone,
     shareLabel,
-    ringLabel: ringLabel ?? `${items.length} items`,
+    ringLabel: ringLabel ?? `${items.length} ${items.length === 1 ? "item" : "items"}`,
     monoLabels,
     height,
     reducedMotion: reduced,
@@ -167,7 +168,7 @@ export function Shiftchart(props: ShiftchartProps) {
     e.preventDefault();
     const j = (i + dir + views.length) % views.length;
     pick(views[j]);
-    const btns = rootRef.current?.querySelectorAll<HTMLButtonElement>(".bd-tab");
+    const btns = rootRef.current?.querySelectorAll<HTMLButtonElement>(".sc-tab");
     btns?.[j]?.focus();
   };
 
@@ -187,11 +188,11 @@ export function Shiftchart(props: ShiftchartProps) {
   };
 
   const vars = {
-    "--bd-surface": pal.surface, "--bd-border": pal.border, "--bd-ink": pal.ink, "--bd-muted": pal.muted,
-    "--bd-label": pal.label, "--bd-unit": pal.unit, "--bd-accent": pal.accent, "--bd-on-accent": pal.onAccent,
-    "--bd-rail": pal.rail, "--bd-rail-thumb": pal.railThumb, "--bd-rail-icon": pal.railIcon,
-    "--bd-up-bg": pal.up[0], "--bd-up-fg": pal.up[1], "--bd-down-bg": pal.down[0], "--bd-down-fg": pal.down[1],
-    "--bd-neutral-bg": pal.neutral[0], "--bd-neutral-fg": pal.neutral[1],
+    "--sc-surface": pal.surface, "--sc-border": pal.border, "--sc-ink": pal.ink, "--sc-muted": pal.muted,
+    "--sc-label": pal.label, "--sc-unit": pal.unit, "--sc-accent": pal.accent, "--sc-on-accent": pal.onAccent,
+    "--sc-rail": pal.rail, "--sc-rail-thumb": pal.railThumb, "--sc-rail-icon": pal.railIcon,
+    "--sc-up-bg": pal.up[0], "--sc-up-fg": pal.up[1], "--sc-down-bg": pal.down[0], "--sc-down-fg": pal.down[1],
+    "--sc-neutral-bg": pal.neutral[0], "--sc-neutral-fg": pal.neutral[1],
   } as CSSProperties;
 
   const n = items.length;
@@ -199,10 +200,10 @@ export function Shiftchart(props: ShiftchartProps) {
   const titleText = typeof title === "string" ? title : "Chart";
 
   return (
-    <div ref={rootRef} className={`bd${className ? ` ${className}` : ""}`} style={{ ...vars, height, ...style }}>
+    <div ref={rootRef} className={`sc${className ? ` ${className}` : ""}`} style={{ ...vars, height, ...style }}>
       <svg
-        data-bd="svg"
-        className="bd-svg"
+        data-sc="svg"
+        className="sc-svg"
         width={600}
         height={height}
         tabIndex={0}
@@ -210,68 +211,71 @@ export function Shiftchart(props: ShiftchartProps) {
         aria-label={`${titleText}, shown as ${VIEW_NAMES[current].toLowerCase()}. Use the arrow keys to read each item.`}
         onPointerMove={(e) => engineRef.current?.setPointer(localPoint(e))}
         onPointerDown={(e) => engineRef.current?.setPointer(localPoint(e))}
-        onPointerLeave={() => engineRef.current?.setPointer(null)}
+        onPointerLeave={(e) => e.pointerType === "mouse" && engineRef.current?.setPointer(null)}
         onKeyDown={onChartKey}
-        onBlur={() => engineRef.current?.step(0)}
+        onBlur={() => {
+          engineRef.current?.step(0);
+          engineRef.current?.setPointer(null);
+        }}
       >
-        <g fill={pal.track}>{idx.map((i) => <rect key={i} data-bd={`bt${i}`} />)}</g>
-        <g fill={pal.track}>{idx.map((i) => <rect key={i} data-bd={`rt${i}`} />)}</g>
-        <g fill={pal.divider}>{idx.slice(1).map((i) => <rect key={i} data-bd={`rd${i}`} />)}</g>
-        <g fill={pal.rowHover}>{idx.map((i) => <rect key={i} data-bd={`rh${i}`} />)}</g>
-        <circle data-bd="guide" fill="none" stroke={pal.guide} strokeWidth={1} />
+        <g fill={pal.track}>{idx.map((i) => <rect key={i} data-sc={`bt${i}`} />)}</g>
+        <g fill={pal.track}>{idx.map((i) => <rect key={i} data-sc={`rt${i}`} />)}</g>
+        <g fill={pal.divider}>{idx.slice(1).map((i) => <rect key={i} data-sc={`rd${i}`} />)}</g>
+        <g fill={pal.rowHover}>{idx.map((i) => <rect key={i} data-sc={`rh${i}`} />)}</g>
+        <circle data-sc="guide" fill="none" stroke={pal.guide} strokeWidth={1} />
         {idx.map((i) => (
           <g key={i}>
-            <rect data-bd={`s${i}`} stroke={pal.surface} strokeWidth={0} paintOrder="stroke" />
-            <path data-bd={`a${i}`} fill="none" strokeLinecap="round" opacity={0} />
+            <rect data-sc={`s${i}`} stroke={pal.surface} strokeWidth={0} paintOrder="stroke" />
+            <path data-sc={`a${i}`} fill="none" strokeLinecap="round" opacity={0} />
           </g>
         ))}
         {idx.map((i) => (
           <g key={i}>
-            <text data-bd={`rl${i}`} className={monoLabels ? "bd-mono" : undefined} fontSize={13} opacity={0}>
+            <text data-sc={`rl${i}`} className={monoLabels ? "sc-mono" : undefined} fontSize={13} opacity={0}>
               {items[i].label}
             </text>
-            <text data-bd={`rv${i}`} fontSize={14} fontWeight={500} textAnchor="end" opacity={0} style={{ fontVariantNumeric: "tabular-nums" }} />
-            <text data-bd={`kv${i}`} fontWeight={500} opacity={0} style={{ fontVariantNumeric: "tabular-nums" }} />
+            <text data-sc={`rv${i}`} fontSize={14} fontWeight={500} textAnchor="end" opacity={0} style={{ fontVariantNumeric: "tabular-nums" }} />
+            <text data-sc={`kv${i}`} fontWeight={500} opacity={0} style={{ fontVariantNumeric: "tabular-nums" }} />
           </g>
         ))}
-        <text data-bd="rc0" textAnchor="middle" fontSize={14} fill={pal.muted} opacity={0} />
-        <text data-bd="rc1" textAnchor="middle" fontSize={34} fontWeight={600} fill={pal.ink} opacity={0} letterSpacing="-0.02em" />
-        <text data-bd="rc2" textAnchor="middle" fontSize={12.5} fill={pal.muted} opacity={0} />
+        <text data-sc="rc0" textAnchor="middle" fontSize={14} fill={pal.muted} opacity={0} />
+        <text data-sc="rc1" textAnchor="middle" fontSize={34} fontWeight={600} fill={pal.ink} opacity={0} letterSpacing="-0.02em" />
+        <text data-sc="rc2" textAnchor="middle" fontSize={12.5} fill={pal.muted} opacity={0} />
       </svg>
 
-      <div className="bd-icons" aria-hidden="true">
+      <div className="sc-icons" aria-hidden="true">
         {idx.map((i) => (
-          <div key={i} data-bd={`ic${i}`} className="bd-icon">
+          <div key={i} data-sc={`ic${i}`} className="sc-icon">
             {items[i].icon}
           </div>
         ))}
       </div>
 
-      <div className="bd-hd">
-        <div className="bd-title">
+      <div className="sc-hd">
+        <div className="sc-title">
           {title}
-          {period ? <span className="bd-period">{period}</span> : null}
+          {period ? <span className="sc-period">{period}</span> : null}
         </div>
         {views.length > 1 ? (
           <div
-            className="bd-rail"
+            className="sc-rail"
             role="tablist"
             aria-label="Chart type"
             data-hover={hoverTab < 0 ? undefined : hoverTab === activeIdx ? "active" : String(hoverTab)}
-            style={{ "--bd-hx": `${Math.max(0, hoverTab) * TAB}px`, "--bd-tx": `${3 + 20 + Math.max(0, hoverTab) * TAB}px` } as CSSProperties}
+            style={{ "--sc-hx": `${Math.max(0, hoverTab) * TAB}px`, "--sc-tx": `${3 + 20 + Math.max(0, hoverTab) * TAB}px` } as CSSProperties}
             onPointerLeave={() => {
               setHoverTab(-1);
               setPressed(false);
             }}
           >
-            <div className="bd-hover" />
-            <div className="bd-thumb" style={{ "--bd-x": `${activeIdx * TAB}px`, "--bd-s": pressed ? 0.93 : 1 } as CSSProperties} />
+            <div className="sc-hover" />
+            <div className="sc-thumb" style={{ "--sc-x": `${activeIdx * TAB}px`, "--sc-s": pressed ? 0.93 : 1 } as CSSProperties} />
             {views.map((v, i) => (
               <button
                 key={v}
                 type="button"
                 role="tab"
-                className="bd-tab"
+                className="sc-tab"
                 aria-selected={v === current}
                 aria-label={VIEW_NAMES[v]}
                 tabIndex={v === current ? 0 : -1}
@@ -284,35 +288,35 @@ export function Shiftchart(props: ShiftchartProps) {
                 <ViewIcon view={v} />
               </button>
             ))}
-            <div className="bd-tip" aria-hidden="true">
+            <div className="sc-tip" aria-hidden="true">
               {hoverTab >= 0 ? VIEW_NAMES[views[hoverTab]] : ""}
             </div>
           </div>
         ) : null}
       </div>
 
-      <div className="bd-lbl" aria-hidden="true">
-        <span data-bd="l0" />
-        <span data-bd="l1" />
+      <div className="sc-lbl" aria-hidden="true">
+        <span data-sc="l0" />
+        <span data-sc="l1" />
       </div>
-      <div className="bd-row" aria-hidden="true">
-        <div className="bd-num">
-          <span data-bd="numMain" />
-          <span data-bd="numUnit" />
+      <div className="sc-row" aria-hidden="true">
+        <div className="sc-num">
+          <span data-sc="numMain" />
+          <span data-sc="numUnit" />
         </div>
-        {unit ? <span className="bd-suf">{unit}</span> : null}
-        <div className="bd-pill" data-bd="pill">
-          <span data-bd="p0" />
-          <span data-bd="p1" />
-          <span className="bd-measure" data-bd="measure" />
+        {unit ? <span className="sc-suf">{unit}</span> : null}
+        <div className="sc-pill" data-sc="pill">
+          <span data-sc="p0" />
+          <span data-sc="p1" />
+          <span className="sc-measure" data-sc="measure" />
         </div>
       </div>
 
-      <table className="bd-sr">
+      <table className="sc-sr">
         <caption>{titleText}</caption>
         <tbody>
-          {items.map((d) => (
-            <tr key={d.label}>
+          {items.map((d, i) => (
+            <tr key={i}>
               <th scope="row">{d.label}</th>
               <td>{formatValue(d.value)}</td>
             </tr>
