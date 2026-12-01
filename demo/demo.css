@@ -1,0 +1,24 @@
+:root{--page:#ecebe9;--ink:#1a1715;--muted:#88837f;--chip:#e2e0dd;--chip-ink:#3d3a38;--code:#f7f6f4;--line:#dedbd8}
+:root[data-theme=dark]{--page:#0f0e0d;--ink:#f5f2ef;--muted:#8f8a86;--chip:#211f1d;--chip-ink:#d9d4d0;--code:#171514;--line:#2b2826}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+.wrap{max-width:632px;margin:0 auto;padding:72px 16px 64px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+h1{margin:0;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.lede{margin:6px 0 0;font-size:14.5px;color:var(--muted);max-width:360px;line-height:1.45}
+.install{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 12px;border-radius:10px;background:var(--chip);color:var(--chip-ink);font:500 13px 'JetBrains Mono',ui-monospace,monospace;transition:transform .15s}
+.install:active{transform:scale(.97)}
+.install svg{width:14px;height:14px;opacity:.6}
+.controls{display:flex;justify-content:space-between;align-items:center;margin:20px 0 0;gap:12px;flex-wrap:wrap}
+.seg{display:flex;padding:3px;border-radius:10px;background:var(--chip);gap:2px}
+.seg button{all:unset;cursor:pointer;height:28px;padding:0 12px;border-radius:7px;font-size:13px;color:var(--muted);display:flex;align-items:center;transition:color .2s,background .2s}
+.seg button[aria-pressed=true]{background:var(--page);color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.btn{all:unset;cursor:pointer;height:34px;padding:0 14px;border-radius:10px;background:var(--chip);color:var(--chip-ink);font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:8px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.hint{font-size:13px;color:var(--muted);margin:14px 2px 0}
+pre{margin:36px 0 0;padding:20px 22px;border-radius:14px;background:var(--code);box-shadow:0 0 0 1px var(--line);overflow:auto;font:400 12.5px/1.7 'JetBrains Mono',ui-monospace,monospace;color:var(--chip-ink)}
+pre .c{color:var(--muted)}
+footer{margin-top:40px;font-size:13px;color:var(--muted);display:flex;gap:16px}
+footer a{color:inherit}
+.embed{width:800px;height:600px;transform-origin:0 0;display:flex;align-items:center;justify-content:center;padding:16px}
+.embed>.bd{width:560px}
