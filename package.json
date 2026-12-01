@@ -1,0 +1,63 @@
+{
+  "name": "shiftchart",
+  "version": "0.1.0",
+  "description": "One card, four ways to see a total. Bars, rows, blocks and a ring, with shapes that travel between them.",
+  "license": "MIT",
+  "author": "Ebere Ekeledo",
+  "homepage": "https://github.com/eb-ekeledo/shiftchart#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eb-ekeledo/shiftchart.git"
+  },
+  "bugs": {
+    "url": "https://github.com/eb-ekeledo/shiftchart/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "react",
+    "chart",
+    "bar chart",
+    "donut",
+    "treemap",
+    "dashboard",
+    "animation",
+    "component"
+  ],
+  "scripts": {
+    "dev": "vite demo --config vite.config.ts",
+    "build": "tsup",
+    "build:demo": "vite build demo --config vite.config.ts --outDir ../demo-dist --emptyOutDir",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tsup": "8.3.5",
+    "typescript": "5.6.3",
+    "vite": "5.4.10"
+  }
+}
