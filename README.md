@@ -4,6 +4,8 @@ One card, four ways to see a total. Bars, rows, blocks and a ring, and when you 
 
 ![Shiftchart switching from bars to rows to blocks to a ring](https://raw.githubusercontent.com/eb-ekeledo/shiftchart/main/media/demo.gif)
 
+**[Try the live demo →](https://shiftchart-tau.vercel.app)**
+
 - **Four views, one component.** Bars, rows, blocks (a treemap) and a ring.
 - **Shapes travel.** Each one closes into a small pill, moves on a soft curve, and opens where it belongs.
 - **Hover to read.** The big number counts to the hovered item, and the label and badge swap with it.
