@@ -95,6 +95,7 @@ function App() {
 
       <footer>
         <span>Free and open source, MIT licence.</span>
+        <a href="https://github.com/eb-ekeledo/shiftchart">GitHub</a>
         <a href="https://www.ebere.design">Made by Ebere</a>
       </footer>
     </main>
