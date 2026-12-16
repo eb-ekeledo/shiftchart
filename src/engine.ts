@@ -87,7 +87,8 @@ export class Engine {
     this.valTo = cfg.values.slice();
     this.h = cfg.values.map(() => 0);
     this.labelW[cfg.view] = 1;
-    this.W = root.getBoundingClientRect().width || 600;
+    // offsetWidth ignores CSS transforms, so a card inside a scaled parent still lays out at its real width.
+    this.W = root.offsetWidth || root.getBoundingClientRect().width || 600;
     this.L = makeLayout(this.shown, this.W, cfg.height);
     this.hl.numFrom = this.headlineTarget(-1);
     this.measure = q<HTMLSpanElement>(root, "measure");
@@ -422,7 +423,10 @@ export class Engine {
     if (!text) return 0;
     if (this.pillCache[text] == null && this.measure) {
       this.measure.textContent = text;
-      this.pillCache[text] = this.measure.getBoundingClientRect().width;
+      // Divide out any CSS scale on a parent, or the pill comes out too narrow and clips its text.
+      const r = this.root.getBoundingClientRect().width, w = this.root.offsetWidth;
+      const scale = r && w ? r / w : 1;
+      this.pillCache[text] = this.measure.getBoundingClientRect().width / scale;
     }
     return this.pillCache[text] ?? 0;
   }
